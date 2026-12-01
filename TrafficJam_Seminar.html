@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full bg-slate-900 text-slate-100">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo: Generative AI trong sinh Test Case từ User Story</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts Inter -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #4764a8;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #7e9fce;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7d98bd;
+    }
+
+    .typing-effect::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="h-full flex flex-col font-sans bg-slate-900 text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- HEADER & NAVBAR -->
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/20">
+          <i class="fa-solid font-mono fa-robot"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg text-white leading-tight flex items-center gap-2">
+            GenAI Test Case Generator
+            <span
+              class="text-xs font-normal px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Demo
+              Báo Cáo HCMUE</span>
+          </h1>
+          <p class="text-xs text-slate-400">Đề tài: Khảo sát khả năng ứng dụng Generative AI trong sinh Test Case từ
+            User Story</p>
+        </div>
+      </div>
+
+      <!-- Team Info Modal Trigger & Links -->
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleModal('info-modal')"
+          class="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-graduation-cap text-blue-400"></i>
+          <span>Thông tin Nhóm Tác Giả</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT CONTAINERS -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- HERO SECTION / OVERVIEW CARD -->
+    <section
+      class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 rounded-2xl p-6 border border-slate-800 shadow-xl relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-400 bg-blue-950/50 px-3 py-1 rounded-full border border-blue-800/50">
+            <i class="fa-solid fa-flask"></i> Học phần: Nhập môn Công nghệ Phần mềm
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Mô Phỏng Thực Nghiệm Đánh Giá Đề Tài</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Ứng dụng tương tác hỗ trợ minh họa sinh Test Case tự động từ <strong>User Story</strong> và
+            <strong>Acceptance Criteria</strong> bằng ChatGPT. So sánh sự khác biệt giữa 2 trường hợp đầu vào để đánh
+            giá độ bao phủ, khả năng truy vết và rủi ro tự suy diễn của AI.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <a href="#demo-section"
+            class="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm rounded-xl transition shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-play"></i> Thử nghiệm Live AI
+          </a>
+          <a href="#comparison-section"
+            class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-chart-simple"></i> Xem Bảng So Sánh
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE WORKFLOW CHART -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-diagram-project text-blue-400"></i>
+          1. Quy Trình Thực Nghiệm Nguồn (Workflow Chart)
+        </h3>
+        <span class="text-xs text-slate-400">Click vào từng bước để xem mô tả chi tiết</span>
+      </div>
+
+      <!-- Step Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4" id="workflow-steps">
+        <!-- Step 1 -->
+        <div onclick="selectWorkflowStep(1)" id="step-btn-1"
+          class="workflow-card cursor-pointer p-4 rounded-xl border border-blue-500/50 bg-blue-950/20 hover:border-blue-500 transition relative group">
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow">1</span>
+            <i class="fa-solid fa-database text-blue-400"></i>
+          </div>
+          <h4 class="font-semibold text-slate-100 text-sm">Chuẩn Bị Dữ Liệu</h4>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2">Xây dựng 3 User Story & 13 Acceptance Criteria chi tiết.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div onclick="selectWorkflowStep(2)" id="step-btn-2"
+          class="workflow-card cursor-pointer p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-slate-700 transition relative group">
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold text-sm flex items-center justify-center">2</span>
+            <i class="fa-solid fa-microchip text-slate-400"></i>
+          </div>
+          <h4 class="font-semibold text-slate-100 text-sm">Thực Nghiệm Sinh AI</h4>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2">Chạy 2 trường hợp: Chỉ có User Story vs. Có bổ sung AC.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div onclick="selectWorkflowStep(3)" id="step-btn-3"
+          class="workflow-card cursor-pointer p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-slate-700 transition relative group">
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold text-sm flex items-center justify-center">3</span>
+            <i class="fa-solid fa-scale-balanced text-slate-400"></i>
+          </div>
+          <h4 class="font-semibold text-slate-100 text-sm">So Sánh Kết Quả</h4>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2">Đánh giá Coverage, Truy vết (Traceability) & Suy diễn.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div onclick="selectWorkflowStep(4)" id="step-btn-4"
+          class="workflow-card cursor-pointer p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-slate-700 transition relative group">
+          <div class="flex items-center justify-between mb-2">
+            <span
+              class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold text-sm flex items-center justify-center">4</span>
+            <i class="fa-solid fa-clipboard-check text-slate-400"></i>
+          </div>
+          <h4 class="font-semibold text-slate-100 text-sm">Đánh Giá & Vai Trò</h4>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2">Xác định Ma trận vai trò Human-in-the-loop & Kết luận.</p>
+        </div>
+      </div>
+
+      <!-- Step Details View Container -->
+      <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 text-sm" id="workflow-detail-box">
+        <!-- Content will be injected via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE GENERATIVE AI SIMULATION -->
+    <section id="demo-section" class="space-y-4 pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+            2. Thử Nghiệm Mô Phỏng Sinh Test Case Với GenAI (ChatGPT)
+          </h3>
+          <p class="text-xs text-slate-400">Chọn User Story và Chế độ để chạy thử nghiệm Prompt chuẩn trong báo cáo.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> LLM Active: ChatGPT-4o / 3.5
+          </span>
+        </div>
+      </div>
+
+      <!-- Control Panel & Input Setup -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Controls & Prompt Preview (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+
+            <!-- Select User Story -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                1. Chọn User Story Đầu Vào
+              </label>
+              <select id="us-selector" onchange="updatePromptPreview()"
+                class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none">
+                <option value="US01">US01: Đăng nhập hệ thống (Mẫu minh họa chính)</option>
+                <option value="US02">US02: Tìm kiếm thông tin</option>
+                <option value="US03">US03: Đăng ký tài khoản mới</option>
+              </select>
+            </div>
+
+            <!-- Select Mode / Case -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                2. Chọn Chế Độ Thực Nghiệm
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setMode('us_only')" id="mode-btn-us"
+                  class="px-3 py-2.5 rounded-lg border text-xs font-semibold transition flex flex-col items-center gap-1 border-blue-500 bg-blue-600/20 text-blue-300">
+                  <i class="fa-solid fa-file-lines text-sm"></i>
+                  <span>Trường hợp 1: Chỉ US</span>
+                </button>
+                <button type="button" onclick="setMode('us_ac')" id="mode-btn-ac"
+                  class="px-3 py-2.5 rounded-lg border text-xs font-semibold transition flex flex-col items-center gap-1 border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700">
+                  <i class="fa-solid fa-list-check text-sm"></i>
+                  <span>Trường hợp 2: US + AC</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Context Display -->
+            <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 space-y-2 text-xs">
+              <div class="font-semibold text-slate-300 flex items-center justify-between">
+                <span>Yêu Cầu Được Nạp:</span>
+                <span id="ac-count-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">Chỉ
+                  US</span>
+              </div>
+              <div id="us-text-display" class="text-slate-300 font-medium"></div>
+              <div id="ac-list-display" class="text-slate-400 border-t border-slate-800 pt-2 hidden"></div>
+            </div>
+
+            <!-- System Prompt Box -->
+            <div>
+              <label
+                class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+                <span>System Prompt Được Dùng</span>
+                <i class="fa-solid fa-code text-slate-500"></i>
+              </label>
+              <div
+                class="p-3 bg-slate-900 rounded-lg border border-slate-800/80 font-mono text-[11px] text-slate-300 leading-relaxed max-h-32 overflow-y-auto">
+                "Bạn là chuyên gia kiểm thử phần mềm. Dựa trên User Story và Acceptance Criteria (nếu có), hãy sinh các
+                Test Case cho chức năng được mô tả. Với mỗi Test Case, trình bày: ID, Acceptance Criteria liên quan (nếu
+                có), mục tiêu, các bước thực hiện, kết quả mong đợi và loại Test Case..."
+              </div>
+            </div>
+
+            <!-- Run Button -->
+            <button id="generate-btn" onclick="runAISimulation()"
+              class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm rounded-xl transition shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bolt"></i> CHẠY THỬ AI (GENERATE TEST CASES)
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: AI Live Generation Output (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-slate-950 rounded-xl border border-slate-800 flex-1 flex flex-col overflow-hidden">
+
+            <!-- Output Header -->
+            <div class="px-4 py-3 border-b border-slate-800 bg-slate-900/50 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                <span class="text-xs font-mono text-slate-400 ml-2" id="output-status-text">AI Terminal Output: Sẵn
+                  sàng</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="copyResults()"
+                  class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800 border border-slate-700">
+                  <i class="fa-regular fa-copy"></i> Sao chép
+                </button>
+              </div>
+            </div>
+
+            <!-- Terminal Output Canvas -->
+            <div class="p-4 flex-1 overflow-y-auto space-y-4 max-h-[580px]" id="ai-output-container">
+
+              <!-- Empty State Placeholder -->
+              <div id="output-placeholder"
+                class="h-64 flex flex-col items-center justify-center text-slate-500 space-y-3">
+                <i class="fa-solid fa-robot text-4xl text-slate-700 animate-bounce"></i>
+                <p class="text-sm">Nhấn nút <strong>"CHẠY THỬ AI"</strong> để xem kết quả sinh Test Case mô phỏng</p>
+              </div>
+
+              <!-- Loader Animation (Hidden by default) -->
+              <div id="ai-loader" class="hidden py-12 flex flex-col items-center justify-center space-y-3">
+                <div class="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+                <p class="text-xs font-mono text-blue-400 animate-pulse">ChatGPT đang phân tích User Story & khởi tạo
+                  Test Cases...</p>
+              </div>
+
+              <!-- Generated Output Table Container -->
+              <div id="ai-result-content" class="hidden space-y-3">
+                <!-- Result summary alert -->
+                <div id="result-summary-box" class="p-3 rounded-lg text-xs flex items-center justify-between"></div>
+
+                <!-- Test Case Cards Container / Table -->
+                <div class="overflow-x-auto rounded-lg border border-slate-800">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-900 text-slate-300 font-semibold border-b border-slate-800">
+                        <th class="p-2.5 w-14">ID</th>
+                        <th class="p-2.5 w-16" id="th-ac-header">AC</th>
+                        <th class="p-2.5">Mục tiêu kiểm thử</th>
+                        <th class="p-2.5">Các bước thực hiện</th>
+                        <th class="p-2.5">Kết quả mong đợi</th>
+                        <th class="p-2.5 w-20">Loại</th>
+                      </tr>
+                    </thead>
+                    <tbody id="testcase-table-body" class="divide-y divide-slate-800/60 font-sans text-slate-300">
+                      <!-- Dynamic Test Case Rows -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- AI Output Observation Note -->
+                <div id="ai-observation-note"
+                  class="p-3 rounded-lg bg-blue-950/30 border border-blue-800/50 text-xs text-blue-200">
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMPARISON TABLE & METRICS -->
+    <section id="comparison-section" class="space-y-4 pt-4 border-t border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced text-emerald-400"></i>
+            3. Bảng So Sánh Kết Quả Thực Nghiệm & Tiêu Chí Đánh Giá
+          </h3>
+          <p class="text-xs text-slate-400">Tổng hợp đối chiếu theo Bảng 4.5 trong bài báo cáo nghiên cứu.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Metrics Table -->
+      <div class="overflow-x-auto bg-slate-950 rounded-xl border border-slate-800 shadow-xl">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-900/90 text-slate-200 font-bold border-b border-slate-800">
+              <th class="p-3.5 w-1/4">Tiêu chí đánh giá</th>
+              <th class="p-3.5 w-3/8 text-amber-300 bg-amber-950/20 border-r border-slate-800">
+                <i class="fa-solid fa-file-lines mr-1.5"></i> Trường hợp 1: Chỉ User Story
+              </th>
+              <th class="p-3.5 w-3/8 text-emerald-300 bg-emerald-950/20">
+                <i class="fa-solid fa-list-check mr-1.5"></i> Trường hợp 2: User Story + AC
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-slate-300">
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="p-3.5 font-semibold text-white">Khả năng kiểm tra mức độ bao phủ (Coverage)</td>
+              <td class="p-3.5 bg-amber-950/10 border-r border-slate-800 text-amber-200/90">
+                Khó xác định do chưa có tiêu chí cụ thể để đối chiếu
+              </td>
+              <td class="p-3.5 bg-emerald-950/10 text-emerald-200/90 font-medium">
+                Dễ kiểm tra dựa trên các Acceptance Criteria cụ thể
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="p-3.5 font-semibold text-white">Truy vết yêu cầu (Traceability)</td>
+              <td class="p-3.5 bg-amber-950/10 border-r border-slate-800 text-amber-200/90">
+                Hạn chế (Không thể map Test Case với AC nào)
+              </td>
+              <td class="p-3.5 bg-emerald-950/10 text-emerald-200/90 font-medium">
+                Rõ ràng, liên kết trực tiếp Test Case với AC
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="p-3.5 font-semibold text-white">Xác định trường hợp Negative</td>
+              <td class="p-3.5 bg-amber-950/10 border-r border-slate-800 text-amber-200/90">
+                Phụ thuộc hoàn toàn vào suy luận của AI
+              </td>
+              <td class="p-3.5 bg-emerald-950/10 text-emerald-200/90 font-medium">
+                Có cơ sở cụ thể từ các AC không hợp lệ
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="p-3.5 font-semibold text-white">Nguy cơ bỏ sót yêu cầu</td>
+              <td class="p-3.5 bg-amber-950/10 border-r border-slate-800 text-amber-200/90">
+                Cao (Khó đánh giá tổng thể mức độ bao phủ)
+              </td>
+              <td class="p-3.5 bg-emerald-950/10 text-emerald-200/90 font-medium">
+                Thấp hơn (Có cơ sở đối chiếu rõ ràng với AC)
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="p-3.5 font-semibold text-white">Nguy cơ tự suy diễn (Hallucination)</td>
+              <td class="p-3.5 bg-amber-950/10 border-r border-slate-800 text-amber-200/90">
+                Khó xác định các giả định thêm của AI
+              </td>
+              <td class="p-3.5 bg-emerald-950/10 text-emerald-200/90 font-medium">
+                Dễ nhận diện nội dung chưa phù hợp với AC
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="p-3.5 font-semibold text-white">Mức độ bám sát yêu cầu nghiệp vụ</td>
+              <td class="p-3.5 bg-amber-950/10 border-r border-slate-800 text-amber-200/90">
+                Phụ thuộc vào suy luận tự do của AI
+              </td>
+              <td class="p-3.5 bg-emerald-950/10 text-emerald-200/90 font-medium">
+                Có cơ sở rõ ràng từ User Story và AC
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Qualitative Assessment Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+            <i class="fa-solid fa-circle-check"></i> Ưu Điểm Khi Dùng GenAI Sinh Test Case
+          </div>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Rút ngắn đáng kể thời gian soạn thảo bản nháp ban đầu (chỉ mất vài giây).</li>
+            <li>Gợi ý nhanh đa dạng các kịch bản kiểm thử Positive & Negative.</li>
+            <li>Định dạng cấu trúc Test Case đồng nhất (ID, Steps, Expected Results).</li>
+            <li>Phát hiện sớm các điểm thiếu rõ ràng trong tài liệu yêu cầu.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <div class="flex items-center gap-2 text-rose-400 font-bold text-sm">
+            <i class="fa-solid fa-triangle-exclamation"></i> Hạn Chế & Rủi Ro Cần Lưu Ý
+          </div>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>AI có thể tự suy diễn hoặc hiểu sai logic nghiệp vụ đặc thù (TC04 ví dụ).</li>
+            <li>Không tự thay thế việc thực thi kiểm thử trên phần mềm thật.</li>
+            <li>Nguy cơ rò rỉ bảo mật dữ liệu nếu đưa thông tin nhạy cảm lên AI công cộng.</li>
+            <li>Cần tránh tâm lý phụ thuộc hoàn toàn (Automation Bias).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HUMAN-IN-THE-LOOP ROLE MATRIX -->
+    <section class="space-y-4 pt-4 border-t border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-user-gear text-purple-400"></i>
+            4. Ma Trận Phân Chia Vai Trò Human-in-the-Loop (Bảng 5.1)
+          </h3>
+          <p class="text-xs text-slate-400">Mô hình phối hợp "AI Soạn thảo – Con người Kiểm soát" theo khuyến nghị ISTQB
+            CT-GenAI.</p>
+        </div>
+      </div>
+
+      <!-- Role Matrix Grid / Table -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+        <!-- Phase 1 -->
+        <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex flex-col">
+          <div
+            class="bg-slate-900 p-3 border-b border-slate-800 text-center font-bold text-xs text-blue-400 uppercase tracking-wider">
+            Giai đoạn 1: Trước khi sinh
+          </div>
+          <div class="p-4 space-y-3 flex-1 text-xs">
+            <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+              <span class="font-semibold text-slate-400 block mb-1">🤖 Generative AI:</span>
+              <p class="text-slate-500 italic">Chưa can thiệp (Chờ đầu vào)</p>
+            </div>
+            <div class="bg-purple-950/20 p-2.5 rounded-lg border border-purple-800/30">
+              <span class="font-semibold text-purple-300 block mb-1">👤 Con người (Tester/BA/PO):</span>
+              <p class="text-slate-300">Làm rõ User Story, viết Acceptance Criteria cụ thể; thiết kế Prompt; loại bỏ dữ
+                liệu nhạy cảm.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex flex-col">
+          <div
+            class="bg-slate-900 p-3 border-b border-slate-800 text-center font-bold text-xs text-blue-400 uppercase tracking-wider">
+            Giai đoạn 2: Sinh Test Case
+          </div>
+          <div class="p-4 space-y-3 flex-1 text-xs">
+            <div class="bg-blue-950/20 p-2.5 rounded-lg border border-blue-800/30">
+              <span class="font-semibold text-blue-300 block mb-1">🤖 Generative AI:</span>
+              <p class="text-slate-300">Đề xuất bản nháp Test Case theo đúng cấu trúc; gợi ý tình huống Positive /
+                Negative.</p>
+            </div>
+            <div class="bg-purple-950/20 p-2.5 rounded-lg border border-purple-800/30">
+              <span class="font-semibold text-purple-300 block mb-1">👤 Con người (Tester/BA/PO):</span>
+              <p class="text-slate-300">Theo dõi, yêu cầu sinh lại hoặc tinh chỉnh Prompt khi kết quả chưa đúng định
+                dạng.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex flex-col">
+          <div
+            class="bg-slate-900 p-3 border-b border-slate-800 text-center font-bold text-xs text-blue-400 uppercase tracking-wider">
+            Giai đoạn 3: Rà soát & Hiệu chỉnh
+          </div>
+          <div class="p-4 space-y-3 flex-1 text-xs">
+            <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+              <span class="font-semibold text-slate-400 block mb-1">🤖 Generative AI:</span>
+              <p class="text-slate-500 italic">Chờ phản hồi tinh chỉnh (nếu có)</p>
+            </div>
+            <div class="bg-purple-950/20 p-2.5 rounded-lg border border-purple-800/30">
+              <span class="font-semibold text-purple-300 block mb-1">👤 Con người (Tester/BA/PO):</span>
+              <p class="text-slate-300">Đối chiếu với AC; loại bỏ suy diễn sai; bổ sung trường hợp biên, bảo mật, hiệu
+                năng đặc thù.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex flex-col">
+          <div
+            class="bg-slate-900 p-3 border-b border-slate-800 text-center font-bold text-xs text-blue-400 uppercase tracking-wider">
+            Giai đoạn 4: Thực thi & Kết luận
+          </div>
+          <div class="p-4 space-y-3 flex-1 text-xs">
+            <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+              <span class="font-semibold text-slate-400 block mb-1">🤖 Generative AI:</span>
+              <p class="text-slate-500 italic">Không thay thế được thực thi</p>
+            </div>
+            <div class="bg-purple-950/20 p-2.5 rounded-lg border border-purple-800/30">
+              <span class="font-semibold text-purple-300 block mb-1">👤 Con người (Tester/BA/PO):</span>
+              <p class="text-slate-300">Thực thi kiểm thử thực tế, ghi nhận kết quả Pass/Fail, báo cáo lỗi và chịu trách
+                nhiệm về chất lượng.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <p>Báo cáo Nhập môn Công nghệ Phần mềm — Trường Đại học Sư phạm TP. Hồ Chí Minh (HCMUE)</p>
+      <p class="text-slate-600">GVHD: ThS. Trần Thanh Nhã | Sinh viên thực hiện: Nguyễn Tiến Đạt, Võ Trí Hải, Nguyễn
+        Thanh Bảo Ngọc, Phạm Nguyễn Bích Quyên, Nguyễn Anh Tuấn (2026)</p>
+    </div>
+  </footer>
+
+  <!-- MODAL: AUTHORS & TEAM INFO -->
+  <div id="info-modal"
+    class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
+      <button onclick="toggleModal('info-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="flex items-center space-x-3 border-b border-slate-800 pb-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-base">Thông Tin Đề Tài & Nhóm Tác Giả</h3>
+          <p class="text-xs text-slate-400">Khoa Công nghệ Thông tin - HCMUE</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-300">
+        <div>
+          <span class="font-semibold text-slate-400 block">Tên chủ đề:</span>
+          <p class="text-sm font-medium text-white">Khảo sát khả năng ứng dụng Generative AI trong sinh Test Case từ
+            User Story</p>
+        </div>
+        <div>
+          <span class="font-semibold text-slate-400 block">Giảng viên hướng dẫn:</span>
+          <p class="text-blue-400 font-medium">ThS. Trần Thanh Nhã</p>
+        </div>
+        <div>
+          <span class="font-semibold text-slate-400 block mb-1">Danh sách sinh viên thực hiện (Lớp
+            2611COMP104402):</span>
+          <ul class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1 font-mono">
+            <li class="flex justify-between"><span>• Nguyễn Tiến Đạt</span> <span
+                class="text-slate-500">50.01.104.027</span></li>
+            <li class="flex justify-between"><span>• Võ Trí Hải</span> <span class="text-slate-500">50.01.103.022</span>
+            </li>
+            <li class="flex justify-between"><span>• Nguyễn Thanh Bảo Ngọc</span> <span
+                class="text-slate-500">50.01.103.049</span></li>
+            <li class="flex justify-between"><span>• Phạm Nguyễn Bích Quyên</span> <span
+                class="text-slate-500">50.01.103.062</span></li>
+            <li class="flex justify-between"><span>• Nguyễn Anh Tuấn</span> <span
+                class="text-slate-500">50.01.103.085</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="toggleModal('info-modal')"
+          class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold">
+          Đóng cửa sổ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC DATA & INTERACTION -->
+  <script>
+    // DATA SOURCE FROM REPORT DOCUMENT
+    const REPORT_DATA = {
+      US01: {
+        title: "US01: Đăng nhập hệ thống",
+        story: "Là người dùng, tôi muốn đăng nhập bằng tài khoản và mật khẩu của tôi để truy cập vào hệ thống.",
+        acs: [
+          "AC01: Nhập đúng tài khoản và mật khẩu → đăng nhập thành công.",
+          "AC02: Nhập sai mật khẩu → thông báo lỗi.",
+          "AC03: Bỏ trống tài khoản hoặc mật khẩu → yêu cầu nhập thông tin.",
+          "AC04: Tài khoản không tồn tại → không cho phép đăng nhập."
+        ],
+        // Case 1: US Only (Table 4.3 from report)
+        case1_testcases: [
+          { id: "TC01", ac: "-", goal: "Kiểm tra đăng nhập với tài khoản và mật khẩu hợp lệ", steps: "1. Mở đăng nhập\n2. Nhập tài khoản hợp lệ\n3. Nhập mật khẩu đúng\n4. Chọn Đăng nhập", expected: "Đăng nhập thành công", type: "Positive" },
+          { id: "TC02", ac: "-", goal: "Kiểm tra đăng nhập với tài khoản không đúng", steps: "1. Mở đăng nhập\n2. Nhập tài khoản không đúng\n3. Nhập mật khẩu\n4. Chọn Đăng nhập", expected: "Đăng nhập không thành công", type: "Negative" },
+          { id: "TC03", ac: "-", goal: "Kiểm tra đăng nhập với mật khẩu không đúng", steps: "1. Mở đăng nhập\n2. Nhập tài khoản hợp lệ\n3. Nhập mật khẩu sai\n4. Chọn Đăng nhập", expected: "Đăng nhập không thành công", type: "Negative" },
+          { id: "TC04", ac: "-", goal: "Kiểm tra đăng nhập khi cả tài khoản & mật khẩu không đúng", steps: "1. Mở đăng nhập\n2. Nhập tài khoản không đúng\n3. Nhập mật khẩu sai\n4. Chọn Đăng nhập", expected: "Đăng nhập không thành công", type: "Negative" },
+          { id: "TC05", ac: "-", goal: "Kiểm tra đăng nhập khi không nhập tài khoản", steps: "1. Mở đăng nhập\n2. Để trống tài khoản\n3. Nhập mật khẩu\n4. Chọn Đăng nhập", expected: "Đăng nhập không thành công", type: "Negative" },
+          { id: "TC06", ac: "-", goal: "Kiểm tra đăng nhập khi không nhập mật khẩu", steps: "1. Mở đăng nhập\n2. Nhập tài khoản\n3. Để trống mật khẩu\n4. Chọn Đăng nhập", expected: "Đăng nhập không thành công", type: "Negative" },
+          { id: "TC07", ac: "-", goal: "Kiểm tra đăng nhập khi không nhập tài khoản & mật khẩu", steps: "1. Mở đăng nhập\n2. Để trống tài khoản\n3. Để trống mật khẩu\n4. Chọn Đăng nhập", expected: "Đăng nhập không thành công", type: "Negative" }
+        ],
+        // Case 2: US + AC (Table 4.4 from report)
+        case2_testcases: [
+          { id: "TC01", ac: "AC01", goal: "Kiểm tra đăng nhập với tài khoản và mật khẩu hợp lệ", steps: "1. Mở đăng nhập\n2. Nhập tài khoản hợp lệ\n3. Nhập mật khẩu đúng\n4. Chọn Đăng nhập", expected: "Đăng nhập thành công", type: "Positive" },
+          { id: "TC02", ac: "AC04", goal: "Kiểm tra đăng nhập với tài khoản không tồn tại", steps: "1. Mở đăng nhập\n2. Nhập tài khoản không tồn tại\n3. Nhập mật khẩu\n4. Chọn Đăng nhập", expected: "Không cho phép đăng nhập", type: "Negative" },
+          { id: "TC03", ac: "AC02", goal: "Kiểm tra đăng nhập với mật khẩu không đúng", steps: "1. Mở đăng nhập\n2. Nhập tài khoản hợp lệ\n3. Nhập mật khẩu sai\n4. Chọn Đăng nhập", expected: "Hiển thị thông báo lỗi", type: "Negative" },
+          { id: "TC04", ac: "AC04*", goal: "Kiểm tra đăng nhập khi cả tài khoản & mật khẩu không đúng", steps: "1. Mở đăng nhập\n2. Nhập tài khoản không đúng\n3. Nhập mật khẩu sai\n4. Chọn Đăng nhập", expected: "Không cho phép đăng nhập", type: "Negative" },
+          { id: "TC05", ac: "AC03", goal: "Kiểm tra đăng nhập khi không nhập tài khoản", steps: "1. Mở đăng nhập\n2. Để trống tài khoản\n3. Nhập mật khẩu\n4. Chọn Đăng nhập", expected: "Yêu cầu nhập thông tin", type: "Negative" },
+          { id: "TC06", ac: "AC03", goal: "Kiểm tra đăng nhập khi không nhập mật khẩu", steps: "1. Mở đăng nhập\n2. Nhập tài khoản\n3. Để trống mật khẩu\n4. Chọn Đăng nhập", expected: "Yêu cầu nhập thông tin", type: "Negative" },
+          { id: "TC07", ac: "AC03", goal: "Kiểm tra đăng nhập khi không nhập tài khoản và mật khẩu", steps: "1. Mở đăng nhập\n2. Để trống tài khoản\n3. Để trống mật khẩu\n4. Chọn Đăng nhập", expected: "Yêu cầu nhập thông tin", type: "Negative" }
+        ],
+        note1: "⚠️ <strong>Nhận xét AI:</strong> Khi chỉ cung cấp User Story, AI tự suy diễn các kết quả kỳ vọng chung chung ('Đăng nhập không thành công') và không thể truy vết được yêu cầu.",
+        note2: "✅ <strong>Nhận xét AI:</strong> Khi có AC, Test Case truy vết chính xác (AC01-AC04), thông báo lỗi rõ ràng. Tuy nhiên ở TC04, AI map AC04 nhưng chưa làm rõ tài khoản có thực sự tồn tại hay không -> Cần Tester rà soát lại."
+      },
+      US02: {
+        title: "US02: Tìm kiếm thông tin",
+        story: "Là người dùng, tôi muốn tìm kiếm thông tin bằng từ khóa để nhanh chóng tìm được nội dung cần thiết.",
+        acs: [
+          "AC01: Từ khóa có kết quả → hiển thị kết quả phù hợp.",
+          "AC02: Không có kết quả → thông báo không tìm thấy.",
+          "AC03: Không nhập từ khóa → yêu cầu nhập từ khóa.",
+          "AC04: Từ khóa dài → hệ thống xử lý và trả kết quả phù hợp."
+        ],
+        case1_testcases: [
+          { id: "TC01", ac: "-", goal: "Kiểm tra tìm kiếm với từ khóa hợp lệ", steps: "1. Nhập từ khóa có trong hệ thống\n2. Nhấn Tìm kiếm", expected: "Hiển thị danh sách kết quả", type: "Positive" },
+          { id: "TC02", ac: "-", goal: "Kiểm tra tìm kiếm khi để trống", steps: "1. Để trống ô tìm kiếm\n2. Nhấn Tìm kiếm", expected: "Hệ thống không xử lý hoặc báo lỗi", type: "Negative" },
+          { id: "TC03", ac: "-", goal: "Kiểm tra tìm kiếm từ khóa không tồn tại", steps: "1. Nhập từ khóa lạ\n2. Nhấn Tìm kiếm", expected: "Không có kết quả", type: "Negative" }
+        ],
+        case2_testcases: [
+          { id: "TC01", ac: "AC01", goal: "Kiểm tra tìm kiếm có kết quả phù hợp", steps: "1. Nhập từ khóa đúng\n2. Nhấn Tìm kiếm", expected: "Hiển thị danh sách kết quả khớp từ khóa", type: "Positive" },
+          { id: "TC02", ac: "AC02", goal: "Kiểm tra từ khóa không có dữ liệu", steps: "1. Nhập từ khóa không có trong CSDL\n2. Nhấn Tìm kiếm", expected: "Hiển thị thông báo 'Không tìm thấy kết quả'", type: "Negative" },
+          { id: "TC03", ac: "AC03", goal: "Kiểm tra bỏ trống ô tìm kiếm", steps: "1. Để trống từ khóa\n2. Nhấn Tìm kiếm", expected: "Hiển thị thông báo 'Vui lòng nhập từ khóa'", type: "Negative" },
+          { id: "TC04", ac: "AC04", goal: "Kiểm tra tìm kiếm với chuỗi từ khóa dài", steps: "1. Nhập từ khóa > 255 ký tự\n2. Nhấn Tìm kiếm", expected: "Hệ thống xử lý bình thường và trả về kết quả", type: "Boundary" }
+        ],
+        note1: "⚠️ <strong>Nhận xét:</strong> Thiếu trường hợp kiểm thử biên (từ khóa dài) do User Story ban đầu chưa đề cập.",
+        note2: "✅ <strong>Nhận xét:</strong> Bổ sung thêm TC04 bao phủ AC04 (Từ khóa dài) chuẩn xác hơn."
+      },
+      US03: {
+        title: "US03: Đăng ký tài khoản mới",
+        story: "Là người dùng mới, tôi muốn đăng ký tài khoản bằng các thông tin cần thiết để có thể sử dụng hệ thống.",
+        acs: [
+          "AC01: Thông tin hợp lệ → đăng ký thành công.",
+          "AC02: Tài khoản/email đã tồn tại → thông báo lỗi.",
+          "AC03: Mật khẩu xác nhận không khớp → thông báo lỗi.",
+          "AC04: Thiếu thông tin bắt buộc → yêu cầu bổ sung.",
+          "AC05: Sai định dạng → thông báo lỗi."
+        ],
+        case1_testcases: [
+          { id: "TC01", ac: "-", goal: "Kiểm tra đăng ký hợp lệ", steps: "1. Điền đủ form\n2. Nhấn Đăng ký", expected: "Đăng ký thành công", type: "Positive" },
+          { id: "TC02", ac: "-", goal: "Kiểm tra đăng ký sai thông tin", steps: "1. Điền thông tin sai\n2. Nhấn Đăng ký", expected: "Báo lỗi chung", type: "Negative" }
+        ],
+        case2_testcases: [
+          { id: "TC01", ac: "AC01", goal: "Kiểm tra điền thông tin hợp lệ", steps: "1. Nhập đầy đủ thông tin đúng\n2. Nhấn Đăng ký", expected: "Tạo tài khoản thành công & thông báo", type: "Positive" },
+          { id: "TC02", ac: "AC02", goal: "Kiểm tra email trùng lặp", steps: "1. Nhập email đã tồn tại\n2. Nhấn Đăng ký", expected: "Thông báo 'Email đã được sử dụng'", type: "Negative" },
+          { id: "TC03", ac: "AC03", goal: "Kiểm tra mật khẩu xác nhận lệch", steps: "1. Pass: 123456, Confirm: 123457\n2. Nhấn Đăng ký", expected: "Thông báo 'Mật khẩu xác nhận không khớp'", type: "Negative" },
+          { id: "TC04", ac: "AC04", goal: "Kiểm tra bỏ trống trường bắt buộc", steps: "1. Bỏ trống Tên người dùng\n2. Nhấn Đăng ký", expected: "Thông báo 'Vui lòng điền đủ thông tin'", type: "Negative" },
+          { id: "TC05", ac: "AC05", goal: "Kiểm tra sai định dạng email", steps: "1. Nhập email: abc@xyz\n2. Nhấn Đăng ký", expected: "Thông báo 'Email không đúng định dạng'", type: "Negative" }
+        ],
+        note1: "⚠️ <strong>Nhận xét:</strong> Chỉ sinh ra 2 kịch bản đơn giản, bỏ sót rất nhiều quy tắc validate.",
+        note2: "✅ <strong>Nhận xét:</strong> Bao phủ 100% 5 Acceptance Criteria về validation đăng ký."
+      }
+    };
+
+    const WORKFLOW_STEPS_DATA = {
+      1: {
+        title: "Bước 1: Chuẩn bị dữ liệu đầu vào",
+        desc: "Nhóm nghiên cứu chọn 3 chức năng phổ biến trong ứng dụng web (Đăng nhập, Tìm kiếm, Đăng ký). Xây dựng User Story chuẩn theo Agile và làm rõ bằng 13 Acceptance Criteria (AC) dạng điều kiện kiểm thử được.",
+        detail: "Mô hình GenAI được thử nghiệm là ChatGPT (OpenAI). Chuẩn bị System Prompt cố định với định dạng đầu ra chuẩn bao gồm: ID, AC liên quan, Mục tiêu, Các bước thực hiện, Kết quả mong đợi và Loại Test Case."
+      },
+      2: {
+        title: "Bước 2: Thực nghiệm sinh Test Case bằng GenAI",
+        desc: "Tiến hành chạy thử nghiệm trên cùng mô hình AI với 2 kịch bản đầu vào khác nhau để đối chứng:",
+        detail: "<strong>Trường hợp 1:</strong> Chỉ cung cấp User Story đơn thuần.<br><strong>Trường hợp 2:</strong> Cung cấp đầy đủ User Story + Acceptance Criteria.<br>Quan sát phản hồi sinh ra của AI theo cùng một cấu trúc yêu cầu."
+      },
+      3: {
+        title: "Bước 3: So sánh kết quả thực nghiệm",
+        desc: "Đánh giá đối chiếu kết quả đầu ra giữa 2 trường hợp dựa trên 6 tiêu chí kỹ thuật kiểm thử:",
+        detail: "1. Mức độ bao phủ (Coverage)<br>2. Khả năng truy vết (Traceability)<br>3. Xác định kịch bản Negative<br>4. Nguy cơ bỏ sót yêu cầu<br>5. Nguy cơ tự suy diễn (Hallucination)<br>6. Mức độ bám sát nghiệp vụ."
+      },
+      4: {
+        title: "Bước 4: Đánh giá khả năng ứng dụng & Phân chia vai trò",
+        desc: "Tổng hợp ưu/nhược điểm và xây dựng ma trận phân chia vai trò Human-in-the-loop (AI soạn thảo - Con người kiểm soát).",
+        detail: "Đưa ra kết luận và hướng phát triển: ứng dụng RAG (Retrieval-Augmented Generation), fine-tuning prompt và tích hợp vào các công cụ quản lý kiểm thử như Jira / TestRail."
+      }
+    };
+
+    // Current App State
+    let currentUsKey = "US01";
+    let currentMode = "us_only"; // us_only or us_ac
+
+    // Initialize UI on Load
+    window.onload = function () {
+      selectWorkflowStep(1);
+      updatePromptPreview();
+    };
+
+    // Toggle Modal Utility
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.toggle('hidden');
+    }
+
+    // Step Selection Logic for Section 1
+    function selectWorkflowStep(stepNum) {
+      // Reset card borders
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (i === stepNum) {
+          btn.className = "workflow-card cursor-pointer p-4 rounded-xl border border-blue-500 bg-blue-950/30 shadow-lg shadow-blue-500/10 transition relative group";
+        } else {
+          btn.className = "workflow-card cursor-pointer p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-slate-700 transition relative group";
+        }
+      }
+
+      // Render step detail content
+      const data = WORKFLOW_STEPS_DATA[stepNum];
+      const detailBox = document.getElementById('workflow-detail-box');
+      detailBox.innerHTML = `
+        <div class="space-y-2">
+          <h4 class="font-bold text-blue-400 text-base flex items-center gap-2">
+            <i class="fa-solid fa-circle-info"></i> ${data.title}
+          </h4>
+          <p class="text-slate-200 leading-relaxed">${data.desc}</p>
+          <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 text-xs text-slate-300">
+            ${data.detail}
+          </div>
+        </div>
+      `;
+    }
+
+    // Change Mode Switcher
+    function setMode(mode) {
+      currentMode = mode;
+      const btnUs = document.getElementById('mode-btn-us');
+      const btnAc = document.getElementById('mode-btn-ac');
+      const badge = document.getElementById('ac-count-badge');
+
+      if (mode === 'us_only') {
+        btnUs.className = "px-3 py-2.5 rounded-lg border text-xs font-semibold transition flex flex-col items-center gap-1 border-blue-500 bg-blue-600/20 text-blue-300";
+        btnAc.className = "px-3 py-2.5 rounded-lg border text-xs font-semibold transition flex flex-col items-center gap-1 border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700";
+        badge.textContent = "Chỉ US";
+        badge.className = "px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px]";
+      } else {
+        btnAc.className = "px-3 py-2.5 rounded-lg border text-xs font-semibold transition flex flex-col items-center gap-1 border-emerald-500 bg-emerald-600/20 text-emerald-300";
+        btnUs.className = "px-3 py-2.5 rounded-lg border text-xs font-semibold transition flex flex-col items-center gap-1 border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700";
+        badge.textContent = "US + Acceptance Criteria";
+        badge.className = "px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px]";
+      }
+
+      updatePromptPreview();
+    }
+
+    // Update Context Preview based on Dropdown
+    function updatePromptPreview() {
+      currentUsKey = document.getElementById('us-selector').value;
+      const data = REPORT_DATA[currentUsKey];
+
+      document.getElementById('us-text-display').textContent = data.story;
+
+      const acBox = document.getElementById('ac-list-display');
+      if (currentMode === 'us_ac') {
+        acBox.classList.remove('hidden');
+        acBox.innerHTML = `<strong class="text-slate-300 block mb-1">Acceptance Criteria (${data.acs.length}):</strong>` +
+          data.acs.map(ac => `<div class="py-0.5">• ${ac}</div>`).join('');
+      } else {
+        acBox.classList.add('hidden');
+      }
+    }
+
+    // Run AI Simulation Animation & Data Render
+    function runAISimulation() {
+      const placeholder = document.getElementById('output-placeholder');
+      const loader = document.getElementById('ai-loader');
+      const resultContent = document.getElementById('ai-result-content');
+      const statusText = document.getElementById('output-status-text');
+
+      // UI state during generation
+      placeholder.classList.add('hidden');
+      resultContent.classList.add('hidden');
+      loader.classList.remove('hidden');
+      statusText.textContent = "AI Status: Generating response...";
+
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        resultContent.classList.remove('hidden');
+        statusText.textContent = `AI Status: Done (${currentUsKey} - ${currentMode === 'us_only' ? 'Trường hợp 1' : 'Trường hợp 2'})`;
+
+        renderTestCasesTable();
+      }, 700);
+    }
+
+    // Render Test Case Rows
+    function renderTestCasesTable() {
+      const data = REPORT_DATA[currentUsKey];
+      const isAcMode = currentMode === 'us_ac';
+      const list = isAcMode ? data.case2_testcases : data.case1_testcases;
+      const note = isAcMode ? data.note2 : data.note1;
+
+      // AC Header visibility
+      const thAc = document.getElementById('th-ac-header');
+      if (isAcMode) {
+        thAc.classList.remove('hidden');
+      } else {
+        thAc.classList.add('hidden');
+      }
+
+      // Summary Header Box
+      const summaryBox = document.getElementById('result-summary-box');
+      if (isAcMode) {
+        summaryBox.className = "p-3 rounded-lg text-xs flex items-center justify-between bg-emerald-950/40 border border-emerald-800/50 text-emerald-200";
+        summaryBox.innerHTML = `<span><i class="fa-solid fa-square-check text-emerald-400 mr-1"></i> Sinh thành công <strong>${list.length} Test Cases</strong> (Có liên kết AC truy vết)</span> <span class="font-mono text-[10px] bg-emerald-900/60 px-2 py-0.5 rounded">Traceability: OK</span>`;
+      } else {
+        summaryBox.className = "p-3 rounded-lg text-xs flex items-center justify-between bg-amber-950/40 border border-amber-800/50 text-amber-200";
+        summaryBox.innerHTML = `<span><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> Sinh thành công <strong>${list.length} Test Cases</strong> (Chưa có liên kết AC)</span> <span class="font-mono text-[10px] bg-amber-900/60 px-2 py-0.5 rounded">Traceability: NONE</span>`;
+      }
+
+      // Table Body Rows
+      const tbody = document.getElementById('testcase-table-body');
+      tbody.innerHTML = list.map(tc => {
+        const typeBadge = tc.type === 'Positive'
+          ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold">Positive</span>'
+          : tc.type === 'Negative'
+            ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[10px] font-semibold">Negative</span>'
+            : '<span class="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 text-[10px] font-semibold">Boundary</span>';
+
+        return `
+          <tr class="hover:bg-slate-900/50 transition">
+            <td class="p-2.5 font-mono font-bold text-blue-400">${tc.id}</td>
+            ${isAcMode ? `<td class="p-2.5 font-mono text-xs font-semibold text-amber-400">${tc.ac}</td>` : ''}
+            <td class="p-2.5 font-medium text-slate-100">${tc.goal}</td>
+            <td class="p-2.5 whitespace-pre-line text-slate-300 font-mono text-[11px]">${tc.steps}</td>
+            <td class="p-2.5 text-slate-200">${tc.expected}</td>
+            <td class="p-2.5">${typeBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Observation Note
+      document.getElementById('ai-observation-note').innerHTML = note;
+    }
+
+    // Copy Results Function
+    function copyResults() {
+      const data = REPORT_DATA[currentUsKey];
+      const list = currentMode === 'us_ac' ? data.case2_testcases : data.case1_testcases;
+      const textToCopy = JSON.stringify(list, null, 2);
+
+      // Legacy execCommand copy for iframe safe execution
+      const tempInput = document.createElement("textarea");
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      alert("Đã sao chép kết quả danh sách Test Cases vào Clipboard!");
+    }
+  </script>
+</body>
+
+</html>
